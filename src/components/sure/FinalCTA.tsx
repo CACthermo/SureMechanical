@@ -140,7 +140,8 @@ function InquiryForm({ kind }: { kind: FormKind }) {
   );
 }
 
-export default function FinalCTA() {
+export default function FinalCTA({ asPage = false }: { asPage?: boolean }) {
+  const Heading = asPage ? 'h1' : 'h2';
   useEffect(() => {
     const openTarget = () => {
       const target = document.getElementById(window.location.hash.slice(1));
@@ -149,8 +150,9 @@ export default function FinalCTA() {
     openTarget();
     window.addEventListener('hashchange', openTarget);
     const onLink = (event: MouseEvent) => {
-      const link = (event.target as Element).closest('a[href^="#"]');
-      const target = link && document.getElementById(link.getAttribute('href')!.slice(1));
+      const link = (event.target as Element).closest<HTMLAnchorElement>('a[href]');
+      const url = link && new URL(link.href, window.location.href);
+      const target = url && url.pathname === window.location.pathname && document.getElementById(url.hash.slice(1));
       if (target instanceof HTMLDetailsElement) target.open = true;
     };
     document.addEventListener('click', onLink);
@@ -161,7 +163,7 @@ export default function FinalCTA() {
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mb-10 text-center">
           <p className="text-xs uppercase tracking-[0.2em] text-cool-teal mb-3">GET IN TOUCH</p>
-          <h2 className="section-title text-blueprint-white mb-4">Contact SURE Mechanical</h2>
+          <Heading className="section-title text-blueprint-white mb-4 mx-auto">Contact SURE Mechanical</Heading>
           <p className="text-galv-silver max-w-2xl mx-auto leading-relaxed">Reach our team about mechanical services, upcoming projects, or career opportunities.</p>
         </div>
         <div className="mx-auto max-w-3xl space-y-4">

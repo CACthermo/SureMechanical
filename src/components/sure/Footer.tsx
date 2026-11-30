@@ -1,21 +1,22 @@
 import Image from 'next/image';
+import Link from 'next/link';
 import { assetPath } from '@/lib/asset-path';
 
 const LINKS = [
   { heading: 'Company', links: [
-    { label: 'SURE Mechanical Story', href: '#our-story' },
-    { label: 'People & Safety', href: '#safety' },
-    { label: 'Careers & HR', href: '#hr-form' },
+    { label: 'SURE Mechanical Story', href: '/our-story/' },
+    { label: 'People & Safety', href: '/our-story/#safety' },
+    { label: 'Careers & HR', href: '/contact/#hr-form' },
   ]},
   { heading: 'Services', links: [
-    { label: 'Engineering & Planning', href: '#engineering' },
-    { label: 'Heating & Cooling', href: '#service' },
-    { label: 'Field Installation', href: '#installation' },
+    { label: 'Engineering & Planning', href: '/services/#engineering' },
+    { label: 'Heating & Cooling', href: '/services/#service' },
+    { label: 'Field Installation', href: '/services/#installation' },
   ]},
   { heading: 'Connect', links: [
-    { label: 'Project Experience', href: '#projects' },
-    { label: 'General Contact', href: '#contact-form' },
-    { label: 'Bid Invitations', href: '#project-form' },
+    { label: 'Project Experience', href: '/projects/' },
+    { label: 'General Contact', href: '/contact/#contact-form' },
+    { label: 'Bid Invitations', href: '/contact/#project-form' },
   ]},
 ];
 
@@ -32,7 +33,7 @@ export default function Footer() {
           {LINKS.map(col => (
             <div key={col.heading}>
               <h3 className="text-xs font-semibold tracking-[0.1em] uppercase text-blueprint-white mb-4">{col.heading}</h3>
-              <ul className="space-y-3">{col.links.map(link => <li key={link.href}><a href={link.href} className="text-sm text-galv-silver hover:text-cool-teal">{link.label}</a></li>)}</ul>
+              <ul className="space-y-3">{col.links.map(link => <li key={link.href}><Link href={link.href} className="text-sm text-galv-silver hover:text-cool-teal">{link.label}</Link></li>)}</ul>
             </div>
           ))}
         </div>

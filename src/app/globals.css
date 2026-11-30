@@ -828,3 +828,20 @@ h3, h4 { font-family: var(--font-sure-body); line-height: 1.3; }
   }
   .about-chapter .section-title, .truck-chapter .section-title { max-width: 18ch; }
 }
+
+/* Real page destinations keep the homepage quick to traverse. */
+.page-jump {
+  display: inline-flex; align-items: center; justify-content: space-between; gap: 1.4rem;
+  min-height: 44px; border: 1px solid var(--sure-seam-line); padding: .65rem 1rem;
+  color: var(--sure-blueprint-white); font-size: .875rem; transition: border-color .25s, background-color .25s;
+}
+.page-jump:hover { border-color: var(--sure-cool-teal); background-color: color-mix(in srgb, var(--sure-cool-teal) 7%, transparent); }
+.page-jump > span { color: var(--sure-cool-teal); }
+.home-route-list a { display: flex; justify-content: space-between; gap: 1.5rem; border-top: 1px solid var(--sure-seam-line); padding: 1.4rem 0; font-size: clamp(1.1rem, 2vw, 1.4rem); }
+.home-route-list a:last-child { border-bottom: 1px solid var(--sure-seam-line); }
+.home-route-list a > span:last-child { color: var(--sure-cool-teal); }
+.home-route-list a:hover { color: var(--sure-cool-teal); }
+.home-project { overflow: hidden; transition: border-color .3s; }
+.home-project:hover { border-color: var(--sure-cool-teal); }
+header a[aria-current="page"] { color: var(--sure-cool-teal); }
+.page-intro .section-title { font-size: clamp(2rem, 5.5vw, 4.5rem); }

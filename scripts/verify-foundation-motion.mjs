@@ -24,7 +24,7 @@ try {
  for(const width of [390,768,1440]) {
   const page=await browser.newPage({viewport:{width,height:900}});
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
-  await page.goto(base,{waitUntil:'networkidle'});
+  await page.goto(base+'/our-story/',{waitUntil:'networkidle'});
   await page.locator('#sure-system[data-enhanced="true"]').waitFor();
   const bounds=await page.locator('.foundation-track').evaluate(e=>{
     const inset=parseFloat(getComputedStyle(document.querySelector('.foundation-stage')).top);

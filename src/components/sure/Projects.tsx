@@ -11,7 +11,8 @@ import { ArrowUpRight, Images, Search, X, Grid2X2, LayoutGrid, List } from 'luci
 import { PROJECTS, type Project } from '@/lib/projects';
 import ProjectGallery from './ProjectGallery';
 
-export default function Projects() {
+export default function Projects({ asPage = false }: { asPage?: boolean }) {
+  const Heading = asPage ? 'h1' : 'h2';
   const [view, setView] = useState<'grid' | 'photos' | 'list'>('grid');
   const [expanded, setExpanded] = useState(false);
   const [query, setQuery] = useState('');
@@ -33,7 +34,7 @@ export default function Projects() {
     <section ref={sectionRef} id="projects" className="relative border-y border-seam-line bg-steel-blue/40 py-20 lg:py-28" aria-labelledby="projects-title">
       <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
         <p className="eyebrow">Our work</p>
-        <h2 id="projects-title" className="section-title mt-3 text-blueprint-white"><TextReveal>See Our Work!</TextReveal></h2>
+        <Heading id="projects-title" className="section-title mt-3 text-blueprint-white"><TextReveal>See Our Work!</TextReveal></Heading>
         <p className="mt-5 max-w-2xl text-galv-silver leading-relaxed">Browse project photos or find a job by name or customer. Select a project to take a closer look.</p>
         <div className="mt-9 flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
           <div role="group" aria-label="Project view" className="flex w-fit max-w-full gap-1 rounded-lg border border-seam-line bg-mech-navy p-1">
@@ -52,7 +53,7 @@ export default function Projects() {
         {resultCount === 0 && <div className="rounded-lg border border-seam-line p-8 text-galv-silver">No matches. Try another project name or customer, or <button type="button" onClick={() => setQuery('')} className="text-cool-teal underline">clear your search</button>.</div>}
         {view !== 'list' ? (
           <div className={view === 'grid' ? "project-matrix grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4" : "grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"} aria-label="Project photo collections" id="project-cards">
-            {(view === 'photos' ? (expanded || search ? gridProjects : gridProjects.slice(0, 6)) : gridProjects).map(project => <button key={project.id} type="button" onClick={() => setSelectedProject(project)} aria-haspopup="dialog" aria-label={`View project: ${project.title}`} className="project-photo-card group flex flex-col overflow-hidden rounded-xl border border-seam-line bg-steel-blue text-left transition-colors hover:border-cool-teal">
+            {(view === 'photos' ? (expanded || search ? gridProjects : gridProjects.slice(0, 6)) : gridProjects).map(project => <button key={project.id} id={`project-${project.id}`} type="button" onClick={() => setSelectedProject(project)} aria-haspopup="dialog" aria-label={`View project: ${project.title}`} className="project-photo-card scroll-mt-28 group flex flex-col overflow-hidden rounded-xl border border-seam-line bg-steel-blue text-left transition-colors hover:border-cool-teal">
               <div className="relative aspect-[4/3] w-full shrink-0 overflow-hidden bg-duct-mid">
                 {project.photos.length > 0 ? <Image src={project.photos[0].src} alt={project.photos[0].alt} fill sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 400px" className="object-cover transition-transform duration-500 group-hover:scale-[1.025] motion-reduce:transform-none" /> : <div className="absolute inset-0 blueprint-grid flex items-center justify-center"><span className="text-cool-teal text-sm font-mono tracking-widest">SURE Mechanical</span></div>}
                 {project.photos.length > 0 && <span className="absolute bottom-3 right-3 flex items-center gap-2 rounded-full bg-[#071724]/90 px-3 py-1.5 text-xs text-white"><Images size={14} aria-hidden="true" />{project.photos.length} {project.photos.length === 1 ? 'photo' : 'photos'}</span>}
