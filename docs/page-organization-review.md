@@ -12,12 +12,16 @@ Header/footer links use these destinations and the active navigation item is mar
 
 ## Alternate user-supplied model
 
-Source: `room_air_conditioner(1).obj`, one of the original uploads dated November 14. Exact source geometry is retained at `public/models/room-air-conditioner.obj`. It replaces the old `roofunit01.obj` visual in the timeline finale only; no claim is made about an installed product, manufacturer, model number or performance.
+Source now selected: `CONTROL_AIRE_RemoteController_(1).obj`, the third original option from the November 14 uploads. Its supplied geometry is retained at `public/models/control-aire-controller.obj`. The earlier room-AC option remains available in the repository; the timeline now references controller front and isometric views only. No product, manufacturer or performance claim is added to the website copy.
 
-`scripts/render-company-hologram.py` reproduces the transparent cyan views with Blender. Disabling even wire offsets avoids unbounded miters at the C4D mesh’s acute corners. The current top-down image’s visible top edge begins at204/530 of its canvas; the terminal duct anchor accounts for that padding. The same original pre-rendered, lightweight plan-to-isometric treatment is preserved, with no new runtime3D library.
+`scripts/render-company-hologram.py -- --model controller` reproduces the selected cyan views with Blender; `--model room-ac` retains the previous option. Original MTL textures were not supplied, so the same custom cyan holographic material is used on the actual OBJ geometry. The controller uses a portrait 800×650 canvas and the terminal duct anchor accounts for its visible front-view top edge at50/650. This preserves a flat-to-isometric transition without a runtime3D library.
 
 ## Validation
 
 Pages static build/TypeScript and ESLint passed. Browser checks cover all five destinations and their internal fragments, mobile/desktop navigation, homepage footer access without a timeline, portfolio expansion/galleries/search, cross-page form deep links and reopening a closed form at the same hash, legacy bookmarks, and no-JavaScript entry pages. Existing mocked form tests remain in place; no live submissions were sent.
 
 Typography/reduced-motion checks and timeline forward/reverse/resize checks passed after moving their test targets to the appropriate pages. A separate visual UX agent independently used desktop and phone navigation and wheel-scrolled the timeline, confirming the alternate model is distinct and crisp, its duct connection is aligned, and no broken images, overflow or browser errors were observed.
+
+## Preview parity
+
+The private preview is built from the same Next static export as the PR. Comparison verifies identical application assets and HTML after removing the declared preview-only head tags. The intentional differences are the preview badge/form blocking script, CSP restrictions on form delivery, noindex metadata and a disallow-all robots file. These safeguards are applied only to the preview copy; they are not part of the company production build. A `preview-provenance.json` in the separate preview repository records the exact company PR commit it represents.

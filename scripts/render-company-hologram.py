@@ -1,9 +1,11 @@
-"""Create transparent holographic views from the client-supplied room-air-conditioner OBJ.
+"""Create transparent holographic views from the client-supplied OBJ files.
 
 Run with Blender 4.3+: blender -b -P scripts/render-company-hologram.py
 These are pre-rendered visual assets; no runtime WebGL required.
 """
 import bpy
+import argparse
+import sys
 import math
 import subprocess
 import tempfile
@@ -11,13 +13,17 @@ from mathutils import Vector
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SOURCE = ROOT / 'public' / 'models' / 'room-air-conditioner.obj'
+parser = argparse.ArgumentParser()
+parser.add_argument('--model', choices=['room-ac', 'controller'], default='controller')
+args = parser.parse_args(sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else [])
+IS_CONTROLLER = args.model == 'controller'
+SOURCE = ROOT / 'public' / 'models' / ('control-aire-controller.obj' if IS_CONTROLLER else 'room-air-conditioner.obj')
 DEST = ROOT / 'public' / 'models'
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.ops.wm.obj_import(filepath=str(SOURCE))
 objects = [o for o in bpy.context.scene.objects if o.type == 'MESH']
-assert objects, 'No geometry found in supplied room air conditioner OBJ'
+assert objects, 'No geometry found in supplied OBJ'
 
 for item in objects:
     item.select_set(True)
@@ -37,7 +43,6 @@ size = max(mesh.dimensions)
 mesh.scale = (4.1 / size,) * 3
 bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
 bpy.context.view_layer.update()
-print('WORLD BOUNDS:', [(min((mesh.matrix_world @ Vector(v))[i] for v in mesh.bound_box), max((mesh.matrix_world @ Vector(v))[i] for v in mesh.bound_box)) for i in range(3)])
 print('NORMALIZED:', tuple(mesh.location), tuple(mesh.dimensions), 'hide:', mesh.hide_render)
 
 shell = bpy.data.materials.new('Holographic brushed steel')
@@ -87,13 +92,13 @@ bpy.ops.object.camera_add()
 camera = bpy.context.object
 bpy.context.scene.camera = camera
 camera.data.type = 'ORTHO'
-camera.data.ortho_scale = 6.8
+camera.data.ortho_scale = 6.0 if IS_CONTROLLER else 6.8
 
 scene = bpy.context.scene
 scene.render.engine = 'BLENDER_EEVEE_NEXT'
 scene.eevee.taa_render_samples = 8
 scene.render.resolution_x = 800
-scene.render.resolution_y = 530
+scene.render.resolution_y = 650 if IS_CONTROLLER else 530
 scene.render.resolution_percentage = 100
 scene.render.film_transparent = True
 scene.render.image_settings.file_format = 'PNG'
@@ -102,6 +107,9 @@ scene.render.film_transparent = True
 scene.view_settings.view_transform = 'Standard'
 
 views = [
+    ('controller-front.png', (0, -12, 0)),
+    ('controller-isometric.png', (7, -12, 6)),
+] if IS_CONTROLLER else [
     ('room-ac-plan.png', (0, 0, 12.0)),
     ('room-ac-transition.png', (5.5, -7, 10)),
     ('room-ac-isometric.png', (8.0, -10, 7.3)),

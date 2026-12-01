@@ -48,7 +48,7 @@ try {
    }
    if(route==='/our-story/') {
     assert.equal(await page.locator('.foundation-track').count(),1);
-    assert.match(await page.locator('.foundation-iso').getAttribute('src'),/room-ac-isometric/);
+    assert.match(await page.locator('.foundation-iso').getAttribute('src'),/controller-isometric/);
     assert.equal(await page.locator('#our-story h4').count(),7);
    }
    if(route==='/contact/')assert.equal(await page.locator('#cta details[open]').count(),0);
