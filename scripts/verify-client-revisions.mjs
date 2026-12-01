@@ -27,15 +27,19 @@ for (const width of [390,768,1440]) {
  await page.goto(base,{waitUntil:'networkidle'});
  assert.equal((await page.locator('h1').innerText()).replace(/\s+/g, ' ').toUpperCase(),'SURE MECHANICAL');
  assert.deepEqual(await page.locator('main > section').evaluateAll(es=>es.slice(0,2).map(e=>e.id)),['hero','installation']);
- assert.equal(await page.locator('#our-story h4').count(),7);
+ assert.equal(await page.locator('.foundation-track').count(),0);
+ await page.goto(base+'/our-story/',{waitUntil:'networkidle'});assert.equal(await page.locator('#our-story h4').count(),7);
+ await page.goto(base+'/contact/',{waitUntil:'networkidle'});
  assert.equal(await page.locator('#cta details[open]').count(),0);
  assert.equal(await page.locator('a[href^="mailto:"]').count(),0);
  assert.deepEqual(await page.locator('a[href^="#"]').evaluateAll(es=>es.filter(e=>!document.getElementById(e.hash.slice(1))).map(e=>e.hash)),[]);
+ await page.goto(base+'/projects/',{waitUntil:'networkidle'});
  assert.equal(await page.getByRole('button',{name:'Grid view',exact:true}).getAttribute('aria-pressed'),'true');assert.equal(await page.locator('#project-cards button').count(),9);
  await page.locator('#projects details summary').click();assert.equal(await page.locator('#projects details li').count(),14);
  await page.locator('#project-search').fill('Lane');assert.match(await page.locator('#projects [role=status]').innerText(),/1 project/);
  await page.locator('#project-search').fill('');
  await page.locator('#project-cards button').first().click();await page.getByRole('dialog').waitFor();await page.getByRole('button',{name:'Next photo',exact:true}).click();assert.match(await page.getByRole('dialog').getByRole('status').innerText(),/Photo 2/);await page.keyboard.press('Escape');assert.equal(await page.getByRole('dialog').count(),0);
+ await page.goto(base+'/contact/',{waitUntil:'networkidle'});
  for(const kind of ['general','hr']) {
   const id=kind==='general'?'contact-form':`${kind}-form`;
   await page.locator(`#${id} summary`).click();
@@ -72,7 +76,8 @@ for (const width of [390,768,1440]) {
  }
  await page.goto(base,{waitUntil:'networkidle'});await page.screenshot({path:`docs/qa/hero-${width}.png`});
  await page.locator('#clients').screenshot({path:`docs/qa/clients-${width}.png`});
- if(width===390) await page.locator('#sure-system').screenshot({path:'docs/qa/story-mobile.png'});
+ if(width===390) {await page.goto(base+'/our-story/',{waitUntil:'networkidle'});await page.locator('#sure-system').screenshot({path:'docs/qa/story-mobile.png'});}
+ await page.goto(base+'/contact/',{waitUntil:'networkidle'});
  await page.locator('#contact-form summary').click();await page.screenshot({path:`docs/qa/contact-${width}.png`});
  assert.deepEqual(errors,[]);console.log(`PASS ${width}: hero order, values, portfolio/search, mocked General/HR forms, rejection/rate limit, theme, anchors, overflow`);await context.close();
 }
@@ -80,7 +85,7 @@ for (const width of [390,768,1440]) {
 const projectContext=await browser.newContext({viewport:{width:390,height:900},reducedMotion:'reduce'});
 let projectPosts=0;
 await projectContext.route('https://formspree.io/**', route=>{projectPosts++;return route.abort();});
-const pp=await projectContext.newPage();await pp.goto(base,{waitUntil:'networkidle'});
+const pp=await projectContext.newPage();await pp.goto(base+'/contact/',{waitUntil:'networkidle'});
 await pp.locator('#project-form summary').click();const pf=pp.locator('#project-form form');
 await pf.locator('[name=name]').fill('Project route test');await pf.locator('[name=email]').fill('review@example.com');await pf.locator('[name=message]').fill('No live submission');
 await pf.getByRole('button',{name:'Prepare Project Inquiry'}).click();await pf.getByRole('alert').waitFor();
@@ -96,7 +101,7 @@ for (const opts of [
 ]) {
   const context = await browser.newContext(opts);
   const page = await context.newPage();
-  await page.goto(base, { waitUntil: 'networkidle' });
+  await page.goto(base+'/our-story/', { waitUntil: 'networkidle' });
   assert.equal(await page.locator('#sure-system').getAttribute('data-enhanced'), null);
   assert.match(await page.locator('.foundation-stage').innerText(), /2010[\s\S]*2025[\s\S]*Together, these companies/);
   await context.close();
@@ -106,7 +111,7 @@ for (const width of [390, 1440]) {
   const page = await context.newPage();
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
-  await page.goto(base, { waitUntil: 'networkidle' });
+  await page.goto(base+'/our-story/', { waitUntil: 'networkidle' });
   await page.locator('#sure-system[data-enhanced="true"]').waitFor();
   const bounds = await page.locator('.foundation-track').evaluate(e => ({
     top: e.getBoundingClientRect().top + scrollY - 80,

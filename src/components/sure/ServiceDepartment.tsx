@@ -20,7 +20,7 @@ export default function ServiceDepartment() {
             <p className="photo-chapter-label">Commercial Equipment Service Department</p>
             <h2 id="service-title" className="section-title mt-3"><TextReveal>Care for the systems you depend on.</TextReveal></h2>
             <p data-scroll-copy className="mt-4 max-w-xl">Commercial HVAC equipment service, inspections and maintenance for your building.</p>
-            <a href="#contact-form" className="photo-chapter-action">Request service</a>
+            <a href="/contact/#contact-form" className="photo-chapter-action">Request service</a>
           </div>
         </div>
         <div className="mx-auto max-w-[1200px] px-5 py-12 sm:px-8 lg:py-20">

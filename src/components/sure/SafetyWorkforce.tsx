@@ -12,7 +12,7 @@ export default function SafetyWorkforce() {
             <p className="photo-chapter-label">People &amp; Safety</p>
             <h2 id="people-title" className="section-title mt-3">Experience. Inclusion. Responsibility.</h2>
             <p data-scroll-copy className="mt-4 max-w-xl">Our installers, technicians and engineers bring their skills to commercial HVAC projects. A safe environment and personal responsibility guide the work.</p>
-            <a href="#hr-form" className="photo-chapter-action">Explore careers</a>
+            <a href="/contact/#hr-form" className="photo-chapter-action">Explore careers</a>
           </div>
         </div>
       </SectionReveal>

@@ -82,7 +82,7 @@ export default function SureFoundationTimeline() {
         const t = anchor('.foundation-thermo h3', 'bottom', bounds);
         const unit = anchor('.foundation-unit', 'top', bounds);
         // The top-down asset has transparent canvas above its visible inlet.
-        unit.y += root.querySelector('.foundation-unit')!.getBoundingClientRect().height * (158 / 530);
+        unit.y += root.querySelector('.foundation-unit')!.getBoundingClientRect().height * (50 / 650);
         const join = { x: unit.x, y: unit.y - Math.max(28, bounds.height * .055) };
         const elbow = (from: Point, to: Point, sideways: number) => {
           const dy = Math.max(36, to.y - from.y);
@@ -213,9 +213,9 @@ export default function SureFoundationTimeline() {
             </article>
           </div>
           <article className="foundation-panel foundation-finale">
-            <div className="foundation-unit" role="img" aria-label="Cyan rooftop HVAC model">
-              <Image className="foundation-plan" src={assetPath('/models/rtu-topdown.webp')} alt="" fill sizes="(max-width: 640px) 80vw, 400px" />
-              <Image className="foundation-iso" src={assetPath('/models/rtu-isometric.webp')} alt="" fill sizes="(max-width: 640px) 80vw, 400px" />
+            <div className="foundation-unit foundation-controller" role="img" aria-label="Cyan HVAC controller model">
+              <Image className="foundation-plan" src={assetPath('/models/controller-front.webp')} alt="" fill sizes="(max-width: 640px) 80vw, 400px" />
+              <Image className="foundation-iso" src={assetPath('/models/controller-isometric.webp')} alt="" fill sizes="(max-width: 640px) 80vw, 400px" />
             </div>
             <p className="foundation-copy">Together, these companies bring deep experience in <strong>Design Build, Plan &amp; Spec, Engineering Systems, and Controlled Rooms.</strong></p>
           </article>

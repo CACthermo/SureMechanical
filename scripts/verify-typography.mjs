@@ -27,7 +27,7 @@ try {
   assert.match(await page.locator('body').evaluate(e=>getComputedStyle(e).fontFamily),/Outfit/);
   assert.match(await page.locator('h1').evaluate(e=>getComputedStyle(e).fontFamily),/Michroma/);
   assert.equal(await page.getByRole('heading',{level:1,name:'SURE Mechanical',exact:true}).count(),1);
-  assert.equal(await page.getByRole('heading',{name:'Experienced. Inclusive. Diverse.',exact:true}).count(),1);
+  assert.equal(await page.locator('.foundation-track').count(),0);
   for(const theme of ['light','dark']) {
    await page.evaluate(theme=>{document.documentElement.dataset.theme=theme},theme);
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,`${width} ${theme}: page overflow`);
@@ -36,7 +36,10 @@ try {
    if([390,1440].includes(width)) {
     await page.goto(base,{waitUntil:'networkidle'});await page.evaluate(theme=>{document.documentElement.dataset.theme=theme},theme);
     await page.screenshot({path:`docs/qa/type-${width}-${theme}-hero.png`});
-    for(const [name,selector] of [['about','#our-story'],['service','#service'],['projects','#projects'],['contact','#cta']])await page.locator(selector).screenshot({path:`docs/qa/type-${width}-${theme}-${name}.png`});
+    for(const [name,route,selector] of [['about','/our-story/','#our-story'],['service','/services/','#service'],['projects','/projects/','#projects'],['contact','/contact/','#cta']]) {
+      await page.goto(base+route,{waitUntil:'networkidle'});await page.evaluate(theme=>{document.documentElement.dataset.theme=theme},theme);
+      await page.locator(selector).screenshot({path:`docs/qa/type-${width}-${theme}-${name}.png`});
+    }
    }
   }
   if(width===320) {
@@ -47,7 +50,7 @@ try {
   }
   assert.deepEqual(errors,[]);console.log(`PASS ${width}: loaded Michroma/Outfit, accessible title, light/dark layout, no clipped words or overflow.`);await context.close();
  }
- const context=await browser.newContext({viewport:{width:390,height:900}});const page=await context.newPage();await page.goto(base,{waitUntil:'networkidle'});
+ const context=await browser.newContext({viewport:{width:390,height:900}});const page=await context.newPage();await page.goto(base+'/projects/',{waitUntil:'networkidle'});
  await page.locator('#projects').scrollIntoViewIfNeeded();await page.waitForTimeout(1400);
  assert.ok(await page.locator('#projects .type-word').first().evaluate(e=>+getComputedStyle(e).opacity)>.99);
  await page.emulateMedia({reducedMotion:'reduce'});await page.waitForTimeout(250);
