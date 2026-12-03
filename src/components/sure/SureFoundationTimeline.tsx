@@ -196,7 +196,7 @@ export default function SureFoundationTimeline() {
             <p className="foundation-copy">SURE Mechanical was founded to serve Greater Cincinnati’s commercial mechanical needs.</p>
           </article>
           <article className="foundation-panel foundation-group foundation-milestone">
-            <h3 className="foundation-year">Expansion</h3>
+            <h3 className="foundation-year">Growth</h3>
             <div className="foundation-mark"><Mark src="/brand/SURE_Group_horizontal.webp" alt="SURE Group" width={325} /></div>
             <p className="foundation-copy">SURE Group was formed before SURE Mechanical acquired Cincinnati Air Conditioning Co. in 2025. The acquisition brought together complementary mechanical capabilities.</p>
           </article>
