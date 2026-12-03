@@ -98,7 +98,7 @@ for (const opts of [
   const page = await context.newPage();
   await page.goto(base, { waitUntil: 'networkidle' });
   assert.equal(await page.locator('#sure-system').getAttribute('data-enhanced'), null);
-  assert.match(await page.locator('.foundation-stage').innerText(), /2010[\s\S]*2025[\s\S]*Together, these companies/);
+  assert.match(await page.locator('.foundation-stage').innerText(), /2010[\s\S]*Expansion[\s\S]*SURE Group was formed before SURE Mechanical acquired Cincinnati Air Conditioning Co\. in 2025\.[\s\S]*Together, these companies/);
   await context.close();
 }
 for (const width of [390, 1440]) {

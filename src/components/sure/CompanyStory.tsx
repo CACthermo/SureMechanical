@@ -19,7 +19,7 @@ export default function CompanyStory() {
           <Image src={assetPath('/company/about-wall.jpeg')} alt="SURE Mechanical wall signage" fill sizes="100vw" className="photo-chapter-image" />
           <div className="photo-chapter-copy" data-reveal>
             <p className="photo-chapter-label">About SURE Mechanical</p>
-            <h2 id="about-title" className="section-title mt-3"><TextReveal>Experienced. Inclusive. Diverse.</TextReveal></h2>
+            <h2 id="about-title" className="section-title mt-3"><TextReveal>Experienced. Innovative. Diverse.</TextReveal></h2>
             <p data-scroll-copy className="mt-4 max-w-xl">SURE Mechanical is a certified minority-owned commercial HVAC company serving Greater Cincinnati. Our work includes healthcare construction, bringing together experienced installers, technicians and engineers.</p>
           </div>
         </div>

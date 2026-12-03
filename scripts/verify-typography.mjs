@@ -27,7 +27,7 @@ try {
   assert.match(await page.locator('body').evaluate(e=>getComputedStyle(e).fontFamily),/Outfit/);
   assert.match(await page.locator('h1').evaluate(e=>getComputedStyle(e).fontFamily),/Michroma/);
   assert.equal(await page.getByRole('heading',{level:1,name:'SURE Mechanical',exact:true}).count(),1);
-  assert.equal(await page.getByRole('heading',{name:'Experienced. Inclusive. Diverse.',exact:true}).count(),1);
+  assert.equal(await page.getByRole('heading',{name:'Experienced. Innovative. Diverse.',exact:true}).count(),1);
   for(const theme of ['light','dark']) {
    await page.evaluate(theme=>{document.documentElement.dataset.theme=theme},theme);
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,`${width} ${theme}: page overflow`);
